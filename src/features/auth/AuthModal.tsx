@@ -89,35 +89,37 @@ export default function AuthModal({
             type="submit"
             fullWidth
             disabled={!isValid}
-            className="auth-entry-submit"
+            className="auth-entry-submit h-12! font-semibold!"
           >
             {method === "email" ? "Continue with Email" : "Send Code"}
           </Button>
         </form>
 
-        <div className="auth-entry-social">
-          <Button
-            variant="secondary"
-            fullWidth
-            onClick={() =>
-              setError("Google sign-in is a demo in this assignment.")
-            }
-          >
-            <Chrome size={17} />
-            Sign in with Google
-          </Button>
+        {method == "email" && (
+          <div className="auth-entry-social">
+            <Button
+              variant="secondary"
+              fullWidth
+              onClick={() =>
+                setError("Google sign-in is a demo in this assignment.")
+              }
+            >
+              <Chrome size={17} />
+              Sign in with Google
+            </Button>
 
-          <Button
-            variant="secondary"
-            fullWidth
-            onClick={() =>
-              setError("Apple sign-in is a demo in this assignment.")
-            }
-          >
-            <Apple size={17} />
-            Sign in with Apple
-          </Button>
-        </div>
+            <Button
+              variant="secondary"
+              fullWidth
+              onClick={() =>
+                setError("Apple sign-in is a demo in this assignment.")
+              }
+            >
+              <Apple size={17} />
+              Sign in with Apple
+            </Button>
+          </div>
+        )}
       </div>
     </Modal>
   );

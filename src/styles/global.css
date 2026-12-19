@@ -224,7 +224,7 @@ a {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(17, 17, 22, 0.42);
+  background: rgba(255, 255, 255, 0.8);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -609,7 +609,7 @@ a {
   position: sticky;
   top: 0;
   height: 100vh;
-  background: #f5f5f8;
+  background: #f5f6f9;
   border-right: 1px solid #ebebef;
   padding: 22px 14px;
   display: flex;
@@ -1612,7 +1612,7 @@ a {
 /* Figma: Initial authentication modal */
 .modal.auth-entry-modal {
   width: min(100%, 560px);
-  padding: 36px 44px 30px;
+  padding: 48px;
   border-radius: 15px;
 }
 
@@ -1697,7 +1697,7 @@ a {
 
 .auth-entry-submit:disabled {
   background: #e5e5e7;
-  color: #999;
+  color: #a6a6ad;
 }
 
 .auth-entry-social {
