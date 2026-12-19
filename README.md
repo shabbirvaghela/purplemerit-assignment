@@ -1,16 +1,36 @@
-# React + Vite
+# Creators.app — PurpleMerit Full-stack Assignment UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + TypeScript prototype reconstructed from the supplied 87-page Figma-export PDF. The project is organized by feature and uses reusable UI primitives.
 
-Currently, two official plugins are available:
+## Included flows
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Public landing page (placeholder copy and layout preserved from the source frame)
+- Sign-in modal: email/mobile tabs, validation, Google/Apple presentation states
+- Email password login, create password, reset-password confirmation, mobile OTP
+- Profile completion with PNG/JPG validation and 5 MB upload limit
+- Website preview customization (color/font selection)
+- Dashboard shell and bookings overview
+- Booking request details, accept, decline reason modal, refund/status toast
+- Upcoming calls, next-call panel and booking-link copy action
+- Availability editor: weekday enable/disable, add/remove hours, copy hours, booking rules, unavailable days, save confirmation
 
-## React Compiler
+## Run locally
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+## Build and tests
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm run build
+npm test
+```
+
+## Notes / limitations
+
+- Authentication, payments, refunds, booking persistence, call lobby, and social sign-in are mocked client-side. No production backend or external OAuth is configured.
+- The source PDF contains visual mockups and UX states, not source design tokens, component specs, or original image assets. Layouts are recreated from the PDF; compare against the original Figma file and adjust final pixel values before submission.
+- Google Fonts are loaded from Google Fonts; local system fallbacks are included.
+- This workspace could not reach the npm registry during preparation, so dependencies could not be installed and build/test commands could not be executed here. Do not describe this package as build-verified until you run the commands locally.
