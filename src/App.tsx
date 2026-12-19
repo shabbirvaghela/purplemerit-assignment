@@ -48,11 +48,8 @@ function LandingPage() {
           until content is finalized.
         </p>
         <div className="hero-actions">
-          <Button size="small" onClick={() => setAuthOpen(true)}>
-            Get Started
-          </Button>
+          <Button onClick={() => setAuthOpen(true)}>Get Started</Button>
           <Button
-            size="small"
             variant="secondary"
             onClick={() =>
               document
