@@ -1,6 +1,7 @@
-import { ImagePlus, UserRound, X, ZoomIn, ZoomOut } from "lucide-react";
+import { X, ZoomIn, ZoomOut } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import UserAvatarIcon from "../../components/icons";
 import Button from "../../components/ui/Button";
 import Field from "../../components/ui/Field";
 
@@ -98,7 +99,12 @@ export default function ProfilePage() {
         if (event.target === event.currentTarget) navigate("/");
       }}
     >
-      <section className="profile-form profile-modal-card" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+      <section
+        className="profile-form profile-modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="profile-title"
+      >
         <h1 id="profile-title" className="text-center text-2xl! font-semibold!">
           Complete your profile
         </h1>
@@ -118,10 +124,10 @@ export default function ProfilePage() {
               <img src={photo} alt="Profile preview" />
             ) : (
               <>
-                <UserRound size={25} />
-                <span>
+                <UserAvatarIcon />
+                {/* <span>
                   <ImagePlus size={12} /> Add photo
-                </span>
+                </span> */}
               </>
             )}
           </button>

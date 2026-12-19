@@ -1884,7 +1884,7 @@ a {
 }
 .crop-dialog {
   position: relative;
-  width: min(100%, 320px);
+  width: min(100%, 540px);
   padding: 22px 20px 18px;
   border: 1px solid #eee;
   border-radius: 11px;
@@ -2414,7 +2414,6 @@ a {
   }
 }
 
-
 /* Figma onboarding: profile is a modal over the landing page */
 .profile-modal-overlay {
   position: fixed;
@@ -2453,8 +2452,8 @@ a {
 }
 
 .profile-modal-card .avatar-upload {
-  width: 76px;
-  height: 76px;
+  width: 90px;
+  height: 90px;
   margin: 18px auto 22px;
   background: #ededed;
   border: 0;
@@ -2521,7 +2520,10 @@ a {
 }
 
 .creator-site-grid {
-  grid-template-columns: minmax(165px, 0.78fr) minmax(260px, 1.35fr) minmax(180px, 0.85fr);
+  grid-template-columns: minmax(165px, 0.78fr) minmax(260px, 1.35fr) minmax(
+      180px,
+      0.85fr
+    );
   gap: 18px;
   padding: 18px 4px;
 }
@@ -2541,4 +2543,3 @@ a {
     max-width: none;
   }
 }
-
