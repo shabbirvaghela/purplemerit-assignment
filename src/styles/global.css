@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 :root {
   font-family: "Geist", "DM Sans", Arial, sans-serif;
   color: #19191d;
@@ -38,9 +40,6 @@ a {
   color: inherit;
   text-decoration: none;
 }
-button {
-  color: inherit;
-}
 .muted {
   color: var(--muted);
   line-height: 1.6;
@@ -59,19 +58,19 @@ button {
     border-color 0.15s;
 }
 .btn-small {
-  height: 33px;
-  padding: 0 13px;
+  padding: 8px 13px;
   font-size: 12px;
+  line-height: 15px;
 }
 .btn-medium {
-  height: 41px;
-  padding: 0 26px;
+  padding: 11px 18px;
   font-size: 13px;
+  line-height: 17px;
 }
 .btn-large {
-  height: 48px;
-  padding: 0 22px;
+  padding: 14px 22px;
   font-size: 14px;
+  line-height: 18px;
 }
 .btn-full {
   width: 100%;
@@ -205,7 +204,7 @@ button {
   font-size: 14px;
   line-height: 1.55;
   color: #77777f;
-  margin: 20px 0;
+  margin: 22px 0 18px;
 }
 .hero-actions {
   display: flex;
@@ -225,7 +224,7 @@ button {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(17, 17, 22, 0.42);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -262,13 +261,6 @@ button {
   font-weight: 700;
   letter-spacing: -0.6px;
   margin-bottom: 30px;
-}
-.text-center {
-  text-align: center;
-}
-.modal .welcome-text {
-  font-size: 20px;
-  font-weight: 500;
 }
 .auth-brand span,
 .sidebar-brand span {
@@ -1040,7 +1032,11 @@ button {
   font-size: 20px;
   margin: 8px 0;
 }
-
+.eyebrow {
+  font-size: 9px;
+  letter-spacing: 1.6px;
+  color: #8b7ab2;
+}
 .detail-line {
   display: flex;
   gap: 10px;
@@ -1554,5 +1550,174 @@ button {
   }
   .creator-cover {
     padding: 40px 10px 25px;
+  }
+}
+
+/* Password screen details from the reference frame */
+.password-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #777;
+  cursor: pointer;
+}
+.password-field-wrap {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid #dedee3;
+  border-radius: 7px;
+  background: #fff;
+}
+.password-field-wrap:focus-within {
+  border-color: #999;
+}
+.password-field-wrap input {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  color: #19191d;
+}
+.password-field-wrap input::placeholder {
+  color: #888;
+}
+.password-field-wrap button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  padding: 4px;
+  color: #555;
+  cursor: pointer;
+}
+.password-card .btn:disabled {
+  background: #e5e5e7;
+  color: #999;
+  cursor: not-allowed;
+}
+
+/* Figma: Initial authentication modal */
+.modal.auth-entry-modal {
+  width: min(100%, 560px);
+  padding: 36px 44px 30px;
+  border-radius: 15px;
+}
+
+.auth-entry {
+  width: 100%;
+}
+
+.auth-entry-logo {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 17px;
+  border-radius: 50%;
+  background: #f0f0f0;
+  display: grid;
+  place-items: center;
+}
+
+.auth-entry-logo span {
+  width: 8px;
+  height: 15px;
+  border-radius: 50%;
+  background: #e4e4e4;
+}
+
+.auth-entry h2 {
+  margin: 0;
+  text-align: center;
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.auth-entry-description {
+  margin: 5px 0 23px;
+  text-align: center;
+  font-size: 14px;
+  color: #777;
+}
+
+.auth-entry-method {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.auth-entry-method span {
+  color: #333;
+}
+
+.auth-entry-method button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #333;
+}
+
+.auth-entry-input {
+  width: 100%;
+  height: 56px;
+  padding: 0 16px;
+  border: 1px solid #dedee3;
+  border-radius: 8px;
+  outline: none;
+  font-size: 12px;
+}
+
+.auth-entry-input:focus {
+  border-color: #999;
+}
+
+.auth-entry-input::placeholder {
+  color: #6c6c77;
+}
+
+.auth-entry-submit {
+  margin-top: 12px;
+}
+
+.auth-entry-submit:disabled {
+  background: #e5e5e7;
+  color: #999;
+}
+
+.auth-entry-social {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #ededed;
+}
+
+.auth-entry-social .btn {
+  height: 34px;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+@media (max-width: 600px) {
+  .modal.auth-entry-modal {
+    width: 100%;
+    padding: 30px 22px 24px;
   }
 }

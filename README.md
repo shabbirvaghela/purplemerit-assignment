@@ -1,36 +1,33 @@
-# Creators.app — PurpleMerit Full-stack Assignment UI
+# Creators.app — React + TypeScript prototype
 
-A React + TypeScript prototype reconstructed from the supplied 87-page Figma-export PDF. The project is organized by feature and uses reusable UI primitives.
+## Stack
+- React 19 + TypeScript (strict)
+- Vite
+- Tailwind CSS v4 (`@tailwindcss/vite`)
+- React Router
+- Lucide icons
+- Vitest + Testing Library
 
-## Included flows
-
-- Public landing page (placeholder copy and layout preserved from the source frame)
-- Sign-in modal: email/mobile tabs, validation, Google/Apple presentation states
-- Email password login, create password, reset-password confirmation, mobile OTP
-- Profile completion with PNG/JPG validation and 5 MB upload limit
-- Website preview customization (color/font selection)
-- Dashboard shell and bookings overview
-- Booking request details, accept, decline reason modal, refund/status toast
-- Upcoming calls, next-call panel and booking-link copy action
-- Availability editor: weekday enable/disable, add/remove hours, copy hours, booking rules, unavailable days, save confirmation
-
-## Run locally
-
+## Setup
 ```bash
 npm install
 npm run dev
 ```
 
-## Build and tests
-
+## Quality checks
 ```bash
+npm run typecheck
 npm run build
 npm test
 ```
 
-## Notes / limitations
+## Routes implemented
+- `/` landing page and auth entry modal
+- `/auth/password`, `/auth/create-password`, `/auth/otp`, `/auth/reset`
+- `/onboarding/profile`, `/onboarding/website`
+- `/dashboard`, `/dashboard/bookings`, `/dashboard/availability`
 
-- Authentication, payments, refunds, booking persistence, call lobby, and social sign-in are mocked client-side. No production backend or external OAuth is configured.
-- The source PDF contains visual mockups and UX states, not source design tokens, component specs, or original image assets. Layouts are recreated from the PDF; compare against the original Figma file and adjust final pixel values before submission.
-- Google Fonts are loaded from Google Fonts; local system fallbacks are included.
-- This workspace could not reach the npm registry during preparation, so dependencies could not be installed and build/test commands could not be executed here. Do not describe this package as build-verified until you run the commands locally.
+## Scope / prototype notes
+The PDF contains reference screens, alternate validation states and UX notes. The code covers the main public/auth/onboarding/booking/availability journeys with local demo state. OAuth, real email/SMS delivery, payments, video calling, AI calling and persistent server storage require external services and are intentionally represented as demo interactions, not production integrations.
+
+Tailwind v4 is configured and the shared Button uses Tailwind utilities. The current legacy screen styles remain in `src/styles/global.css`; this is a hybrid migration rather than a completed CSS-to-Tailwind conversion. Visual QA against the exported PDF is still required at the exact target viewport. Do not treat this prototype as a verified 1:1 recreation of every one of the 87 PDF pages.

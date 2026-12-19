@@ -1,14 +1,29 @@
 import { useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Eye, EyeOff } from 'lucide-react';
 import Button from '../../components/ui/Button';
 import Field from '../../components/ui/Field';
 
 function AuthShell({ children }: { children: ReactNode }) { return <main className="auth-page"><Link to="/" className="back-home"><ArrowLeft size={16}/> Back</Link><section className="auth-card"><div className="auth-brand">creators<span>.app</span></div>{children}</section></main>; }
 export function PasswordPage() {
- const [password,setPassword]=useState(''); const [error,setError]=useState(''); const navigate=useNavigate();
- const contact=sessionStorage.getItem('creator-contact')||'you@email.com';
- return <AuthShell><p className="contact-line">{contact} <Link to="/" state={{openAuth:true}}>Edit</Link></p><h1>Enter your password</h1><p className="muted">Welcome back! Enter your password to continue.</p><Field type="password" placeholder="Enter your password" value={password} onChange={e=>setPassword(e.target.value)} error={error}/><div className="forgot-row"><Link to="/auth/reset">Forgot password?</Link></div><Button fullWidth onClick={()=>{if(password.length<8){setError('Incorrect password. Try again or reset it.');return;}navigate('/dashboard/bookings')}}>Log In</Button><p className="demo-note">Demo: enter any password with 8+ characters.</p><p className="demo-note">New to Creators.app? <Link to="/auth/create-password">Create an account</Link></p></AuthShell>;
+ const [password,setPassword]=useState('');
+ const [showPassword,setShowPassword]=useState(false);
+ const [error,setError]=useState('');
+ const navigate=useNavigate();
+ const contact=sessionStorage.getItem('creator-contact')||'aanya@example.com';
+ return <AuthShell>
+  <button type="button" className="password-back" aria-label="Go back" onClick={()=>navigate('/',{state:{openAuth:true}})}><ArrowLeft size={17}/></button>
+  <p className="contact-line"><span>{contact}</span><Link to="/" state={{openAuth:true}}>Edit</Link></p>
+  <h1>Enter your password</h1>
+  <p className="muted">Welcome back! Enter your password to continue.</p>
+  <div className="password-field-wrap">
+   <input aria-label="Enter your password" type={showPassword?'text':'password'} placeholder="Enter your password" value={password} onChange={e=>{setPassword(e.target.value);setError('')}} />
+   <button type="button" aria-label={showPassword?'Hide password':'Show password'} onClick={()=>setShowPassword(v=>!v)}>{showPassword?<EyeOff size={17}/>:<Eye size={17}/>}</button>
+  </div>
+  {error&&<p className="field-error">{error}</p>}
+  <div className="forgot-row"><Link to="/auth/reset">Forgot password?</Link></div>
+  <Button fullWidth disabled={!password.trim()} onClick={()=>{if(password.length<8){setError('Incorrect password. Try again or reset it.');return;}navigate('/dashboard/bookings')}}>Log In</Button>
+ </AuthShell>;
 }
 export function CreatePasswordPage() {
  const [password,setPassword]=useState('');const [error,setError]=useState('');const navigate=useNavigate();
