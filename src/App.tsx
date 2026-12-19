@@ -67,13 +67,13 @@ function LandingPage() {
           IMAGE PLACEHOLDER
         </div>
       </section>
-      <AuthModal
+      {location.pathname === "/auth/otp" ? <OtpPage /> : <AuthModal
         open={
           authOpen ||
           Boolean((location.state as { openAuth?: boolean } | null)?.openAuth)
         }
         onClose={() => setAuthOpen(false)}
-      />
+      />}
     </main>
   );
 }
@@ -106,7 +106,7 @@ export default function App() {
       <Route path="/auth/password" element={<PasswordPage />} />
       <Route path="/auth/create-password" element={<CreatePasswordPage />} />
       <Route path="/auth/reset" element={<ResetPage />} />
-      <Route path="/auth/otp" element={<OtpPage />} />
+      <Route path="/auth/otp" element={<LandingPage />} />
       <Route path="/onboarding/profile" element={<ProfilePage />} />
       <Route path="/onboarding/website" element={<WebsitePreview />} />
       <Route path="/dashboard" element={<DashboardLayout />}>

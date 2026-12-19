@@ -1,8 +1,9 @@
-import { ArrowLeft, Eye, EyeOff } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { ArrowLeft } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Button from "../../components/ui/Button";
 import Field from "../../components/ui/Field";
+import Modal from "../../components/ui/Modal";
 
 function AuthShell({ children }: { children: ReactNode }) {
   return (
@@ -14,6 +15,7 @@ function AuthShell({ children }: { children: ReactNode }) {
     </main>
   );
 }
+
 export function PasswordPage() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -59,7 +61,7 @@ export function PasswordPage() {
           aria-label={showPassword ? "Hide password" : "Show password"}
           onClick={() => setShowPassword((v) => !v)}
         >
-          {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+          {showPassword ? "Hide" : "Show"}
         </button>
       </div>
       {error && <p className="field-error">{error}</p>}
@@ -84,6 +86,7 @@ export function PasswordPage() {
     </AuthShell>
   );
 }
+
 export function CreatePasswordPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -121,8 +124,10 @@ export function CreatePasswordPage() {
     </AuthShell>
   );
 }
+
 export function ResetPage() {
   const [sent, setSent] = useState(false);
+  const navigate = useNavigate();
   return (
     <AuthShell>
       <p className="contact-line">
@@ -134,7 +139,15 @@ export function ResetPage() {
           ? "We have sent a password reset link to your email."
           : "We'll send a reset link to the email above."}
       </p>
-      <Button fullWidth onClick={() => setSent(true)}>
+      <Button
+        fullWidth
+        onClick={() => {
+          setSent(true);
+          if (sent) {
+            navigate("/");
+          }
+        }}
+      >
         {sent ? "Back to Log In" : "Send Reset Link"}
       </Button>
       {sent && (
@@ -145,47 +158,129 @@ export function ResetPage() {
     </AuthShell>
   );
 }
+
 export function OtpPage() {
-  const [code, setCode] = useState("");
+  const [digits, setDigits] = useState(["", "", "", "", "", ""]);
+  const [seconds, setSeconds] = useState(30);
   const [error, setError] = useState("");
+  const inputs = useRef<Array<HTMLInputElement | null>>([]);
   const navigate = useNavigate();
+  const contact =
+    sessionStorage.getItem("creator-contact") || "+91 98765 43210";
+  const code = digits.join("");
+
+  useEffect(() => {
+    if (seconds <= 0) return;
+    const timer = window.setInterval(
+      () => setSeconds((current) => Math.max(0, current - 1)),
+      1000,
+    );
+    return () => window.clearInterval(timer);
+  }, [seconds]);
+
+  const updateDigit = (index: number, raw: string) => {
+    const value = raw.replace(/\D/g, "");
+    if (value.length > 1) {
+      const pasted = value.slice(0, 6).split("");
+      setDigits((current) => current.map((digit, i) => pasted[i] ?? digit));
+      inputs.current[Math.min(pasted.length, 5)]?.focus();
+      setError("");
+      return;
+    }
+    setDigits((current) =>
+      current.map((digit, i) => (i === index ? value : digit)),
+    );
+    if (value && index < 5) inputs.current[index + 1]?.focus();
+    setError("");
+  };
+
+  const resend = () => {
+    if (seconds > 0) return;
+    setDigits(["", "", "", "", "", ""]);
+    setSeconds(30);
+    setError("");
+    inputs.current[0]?.focus();
+  };
+
   return (
-    <AuthShell>
-      <h1>Enter verification code</h1>
-      <p className="muted">
-        We sent a 6-digit code to +91{" "}
-        {sessionStorage.getItem("creator-contact") || "+91 98765 43210"}.
-      </p>
-      <Field
-        inputMode="numeric"
-        maxLength={6}
-        placeholder="Enter 6-digit code"
-        value={code}
-        onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-        error={error}
-      />
-      <p className="field-hint">
-        Didn't get a code?{" "}
+    <Modal
+      open
+      onClose={() => navigate("/")}
+      className="otp-modal"
+      showClose={false}
+    >
+      <div className="otp-content">
         <button
-          className="text-link"
-          onClick={() => setError("A new demo code has been sent.")}
+          className="otp-back"
+          type="button"
+          aria-label="Back"
+          onClick={() => navigate("/", { state: { openAuth: true } })}
         >
-          Resend code
+          <ArrowLeft size={15} />
         </button>
-      </p>
-      <Button
-        fullWidth
-        onClick={() => {
-          if (code.length !== 6) {
-            setError("Please enter the 6-digit code.");
-            return;
-          }
-          navigate("/onboarding/profile");
-        }}
-      >
-        Verify
-      </Button>
-      <p className="demo-note">Demo: any 6-digit code works.</p>
-    </AuthShell>
+        <h1>Enter verification code</h1>
+        <p className="muted">
+          We sent a 6-digit code to{" "}
+          {contact.startsWith("+") ? contact : `+91 ${contact}`}.
+        </p>
+        <div
+          className="otp-digit-group"
+          role="group"
+          aria-label="6-digit verification code"
+        >
+          {digits.map((digit, index) => (
+            <input
+              key={index}
+              ref={(node) => {
+                inputs.current[index] = node;
+              }}
+              aria-label={`Digit ${index + 1}`}
+              inputMode="numeric"
+              autoComplete={index === 0 ? "one-time-code" : "off"}
+              maxLength={1}
+              value={digit}
+              onChange={(event) => updateDigit(index, event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Backspace" && !digits[index] && index > 0)
+                  inputs.current[index - 1]?.focus();
+                if (event.key === "ArrowLeft" && index > 0)
+                  inputs.current[index - 1]?.focus();
+                if (event.key === "ArrowRight" && index < 5)
+                  inputs.current[index + 1]?.focus();
+              }}
+            />
+          ))}
+        </div>
+        <div className="otp-resend-line">
+          {seconds > 0 ? (
+            <>
+              Didn't get a code?{" "}
+              <span>Resend in 00:{String(seconds).padStart(2, "0")}</span>
+            </>
+          ) : (
+            <>
+              Didn't get a code?{" "}
+              <button type="button" onClick={resend}>
+                Resend code
+              </button>
+            </>
+          )}
+        </div>
+        {error && <p className="field-error otp-error">{error}</p>}
+        <Button
+          fullWidth
+          disabled={code.length !== 6}
+          onClick={() => {
+            if (code.length !== 6) {
+              setError("Please enter all 6 digits.");
+              return;
+            }
+            navigate("/onboarding/profile");
+          }}
+        >
+          Verify
+        </Button>
+      </div>
+    </Modal>
   );
 }
