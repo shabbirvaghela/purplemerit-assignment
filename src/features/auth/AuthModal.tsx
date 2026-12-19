@@ -1,6 +1,11 @@
-import { Apple, Chrome } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import {
+  AppleIcon,
+  EmailIcon,
+  GoogleIcon,
+  MobileIcon,
+} from "../../components/icons";
 import Button from "../../components/ui/Button";
 import Modal from "../../components/ui/Modal";
 
@@ -53,12 +58,15 @@ export default function AuthModal({
 
           <button
             type="button"
+            className="flex! items-center gap-1"
             onClick={() => {
               setMethod(method === "email" ? "phone" : "email");
               setValue("");
               setError("");
             }}
           >
+            {method === "email" && <MobileIcon />}
+            {method === "phone" && <EmailIcon />}
             {method === "email" ? "Use Mobile Number" : "Use Email"}
           </button>
         </div>
@@ -98,24 +106,26 @@ export default function AuthModal({
         {method == "email" && (
           <div className="auth-entry-social">
             <Button
+              className="bg-[#FAFAF8]! rounded-xl! font-bold! h-10.5!"
               variant="secondary"
               fullWidth
               onClick={() =>
                 setError("Google sign-in is a demo in this assignment.")
               }
             >
-              <Chrome size={17} />
+              <GoogleIcon />
               Sign in with Google
             </Button>
 
             <Button
+              className="bg-[#FAFAF8]! rounded-xl! font-bold! h-10.5!"
               variant="secondary"
               fullWidth
               onClick={() =>
                 setError("Apple sign-in is a demo in this assignment.")
               }
             >
-              <Apple size={17} />
+              <AppleIcon />
               Sign in with Apple
             </Button>
           </div>

@@ -70,13 +70,13 @@ export function PasswordPage() {
       </div>
       <Button
         fullWidth
-        disabled={!password.trim()}
+        disabled={password.length < 8}
         onClick={() => {
           if (password.length < 8) {
             setError("Incorrect password. Try again or reset it.");
             return;
           }
-          navigate("/dashboard/bookings");
+          navigate("/onboarding/profile");
         }}
       >
         Log In
@@ -153,7 +153,7 @@ export function OtpPage() {
     <AuthShell>
       <h1>Enter verification code</h1>
       <p className="muted">
-        We sent a 6-digit code to{" "}
+        We sent a 6-digit code to +91{" "}
         {sessionStorage.getItem("creator-contact") || "+91 98765 43210"}.
       </p>
       <Field
