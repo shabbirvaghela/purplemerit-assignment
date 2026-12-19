@@ -36,7 +36,7 @@ function LandingPage() {
         </div>
       </header>
       <section className="landing-hero">
-        <p className="eyebrow">P L A C E H O L D E R　E Y E B R O W　T E X T</p>
+        <p className="eyebrow">PLACEHOLDER EYEBROW TEXT</p>
         <h1>
           Lo-Fi Dummy Headline Goes
           <br />
@@ -48,11 +48,8 @@ function LandingPage() {
           until content is finalized.
         </p>
         <div className="hero-actions">
-          <Button size="small" onClick={() => setAuthOpen(true)}>
-            Get Started
-          </Button>
+          <Button onClick={() => setAuthOpen(true)}>Get Started</Button>
           <Button
-            size="small"
             variant="secondary"
             onClick={() =>
               document

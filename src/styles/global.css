@@ -64,8 +64,8 @@ button {
   font-size: 12px;
 }
 .btn-medium {
-  height: 43px;
-  padding: 0 18px;
+  height: 41px;
+  padding: 0 26px;
   font-size: 13px;
 }
 .btn-large {
@@ -205,7 +205,7 @@ button {
   font-size: 14px;
   line-height: 1.55;
   color: #77777f;
-  margin: 22px 0 18px;
+  margin: 20px 0;
 }
 .hero-actions {
   display: flex;
@@ -225,7 +225,7 @@ button {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(17, 17, 22, 0.42);
+  background: rgba(255, 255, 255, 0.8);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -262,6 +262,13 @@ button {
   font-weight: 700;
   letter-spacing: -0.6px;
   margin-bottom: 30px;
+}
+.text-center {
+  text-align: center;
+}
+.modal .welcome-text {
+  font-size: 20px;
+  font-weight: 500;
 }
 .auth-brand span,
 .sidebar-brand span {
@@ -1033,11 +1040,7 @@ button {
   font-size: 20px;
   margin: 8px 0;
 }
-.eyebrow {
-  font-size: 9px;
-  letter-spacing: 1.6px;
-  color: #8b7ab2;
-}
+
 .detail-line {
   display: flex;
   gap: 10px;
