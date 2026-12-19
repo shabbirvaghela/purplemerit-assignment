@@ -93,11 +93,12 @@ export default function ProfilePage() {
   return (
     <main className="onboarding-page">
       <section className="profile-form">
-        <div className="auth-brand">
-          creators<span>.app</span>
-        </div>
-        <h1>Complete your profile</h1>
-        <p className="muted">This is how fans will see you.</p>
+        <h1 className="text-center text-2xl! font-semibold!">
+          Complete your profile
+        </h1>
+        <p className="muted text-center mt-4! mb-2!">
+          This is how fans will see you.
+        </p>
         <div className="profile-photo-wrap">
           <button
             type="button"
@@ -172,6 +173,7 @@ export default function ProfilePage() {
         />
         <Button
           fullWidth
+          variant="purple"
           disabled={
             !first.trim() || !last.trim() || username.length < 3 || !photo
           }
