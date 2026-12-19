@@ -2413,3 +2413,132 @@ a {
     flex-wrap: wrap;
   }
 }
+
+
+/* Figma onboarding: profile is a modal over the landing page */
+.profile-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.62);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+
+.profile-modal-card {
+  width: min(100%, 520px);
+  min-height: 0;
+  margin: auto;
+  padding: 38px 42px 34px;
+  border: 1px solid #ececf0;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(25, 25, 29, 0.08);
+}
+
+.profile-modal-card h1 {
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.45px;
+  margin: 0 0 7px;
+}
+
+.profile-modal-card > .muted {
+  font-size: 12px;
+  margin: 0 0 20px;
+}
+
+.profile-modal-card .avatar-upload {
+  width: 76px;
+  height: 76px;
+  margin: 18px auto 22px;
+  background: #ededed;
+  border: 0;
+}
+
+.profile-modal-card .two-fields {
+  gap: 12px;
+}
+
+.profile-modal-card .field {
+  margin: 12px 0;
+  gap: 6px;
+}
+
+.profile-modal-card .field > label,
+.profile-modal-card .field-label {
+  font-size: 10px;
+}
+
+.profile-modal-card .input {
+  height: 42px;
+  font-size: 12px;
+}
+
+.profile-modal-card .field-hint {
+  font-size: 9px;
+  text-align: center;
+}
+
+.profile-modal-card > .btn {
+  margin-top: 8px;
+  height: 41px;
+}
+
+.profile-modal-card .photo-replace {
+  margin-top: -17px;
+  margin-bottom: 14px;
+  font-size: 10px;
+}
+
+@media (max-width: 560px) {
+  .profile-modal-overlay {
+    padding: 14px;
+  }
+
+  .profile-modal-card {
+    padding: 28px 22px 24px;
+  }
+}
+
+/* Website builder proportions aligned to Figma page 11 */
+.website-builder {
+  padding: 24px max(2.5vw, 20px) 36px;
+}
+
+.builder-layout {
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 18px;
+}
+
+.creator-preview {
+  min-height: 720px;
+  padding: 16px;
+}
+
+.creator-site-grid {
+  grid-template-columns: minmax(165px, 0.78fr) minmax(260px, 1.35fr) minmax(180px, 0.85fr);
+  gap: 18px;
+  padding: 18px 4px;
+}
+
+@media (max-width: 1100px) {
+  .builder-layout {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+}
+
+@media (max-width: 900px) {
+  .builder-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .builder-controls {
+    max-width: none;
+  }
+}
+

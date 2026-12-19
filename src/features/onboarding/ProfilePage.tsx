@@ -91,9 +91,15 @@ export default function ProfilePage() {
   };
 
   return (
-    <main className="onboarding-page">
-      <section className="profile-form">
-        <h1 className="text-center text-2xl! font-semibold!">
+    <div
+      className="profile-modal-overlay"
+      role="presentation"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) navigate("/");
+      }}
+    >
+      <section className="profile-form profile-modal-card" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+        <h1 id="profile-title" className="text-center text-2xl! font-semibold!">
           Complete your profile
         </h1>
         <p className="muted text-center mt-4! mb-2!">
@@ -266,6 +272,6 @@ export default function ProfilePage() {
           </section>
         </div>
       )}
-    </main>
+    </div>
   );
 }
