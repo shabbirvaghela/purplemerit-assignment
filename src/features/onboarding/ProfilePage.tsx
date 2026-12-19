@@ -1,7 +1,7 @@
 import { X, ZoomIn, ZoomOut } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import UserAvatarIcon from "../../components/icons";
+import { AddIcon, UserAvatarIcon } from "../../components/icons";
 import Button from "../../components/ui/Button";
 import Field from "../../components/ui/Field";
 
@@ -114,7 +114,7 @@ export default function ProfilePage() {
         <div className="profile-photo-wrap">
           <button
             type="button"
-            className={`avatar-upload ${photo ? "has-photo" : ""}`}
+            className={`relative overflow-visible! avatar-upload ${photo ? "has-photo" : ""}`}
             onClick={() =>
               photo ? fileInput.current?.click() : fileInput.current?.click()
             }
@@ -125,6 +125,9 @@ export default function ProfilePage() {
             ) : (
               <>
                 <UserAvatarIcon />
+                <div className="absolute bottom-[3.5%] right-[3.5%]">
+                  <AddIcon />
+                </div>
                 {/* <span>
                   <ImagePlus size={12} /> Add photo
                 </span> */}

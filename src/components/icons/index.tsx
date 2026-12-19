@@ -89,7 +89,7 @@ interface UserAvatarIconProps {
   color?: string;
 }
 
-const UserAvatarIcon = ({
+export const UserAvatarIcon = ({
   width = 30,
   height = 38,
   color = "#808080",
@@ -109,4 +109,28 @@ const UserAvatarIcon = ({
   </svg>
 );
 
-export default UserAvatarIcon;
+interface AddIconProps {
+  size?: number;
+  backgroundColor?: string;
+  color?: string;
+}
+
+export const AddIcon = ({
+  size = 22,
+  backgroundColor = "#353241",
+  color = "#FFFFFF",
+}: AddIconProps) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 22 22"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <rect width="22" height="22" rx="11" fill={backgroundColor} />
+    <path
+      d="M10.1101 15.9482V8.90838H11.8899V15.9482H10.1101ZM7.48011 13.3182V11.5384H14.5199V13.3182H7.48011Z"
+      fill={color}
+    />
+  </svg>
+);
